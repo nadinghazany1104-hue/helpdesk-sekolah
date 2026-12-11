@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpdesk Sekolah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>HELPDESK SEKOLAH</h1>
+        <p>Sistem Pengaduan dan Servis Fasilitas Sekolah</p>
+    </div>
+
+    <div class="role">
+        <label>Login sebagai:</label>
+        <select id="roleSelect">
+            <option value="pelapor">Pelapor / Siswa</option>
+            <option value="teknisi">Teknisi</option>
+            <option value="kepala">Kepala Sarpras</option>
+        </select>
+    </div>
+</header>
+
+<main>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+        <div class="card">
+            <h3>Total Tiket</h3>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Tiket Baru</h3>
+            <h2 id="baru">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Diproses</h3>
+            <h2 id="proses">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Selesai</h3>
+            <h2 id="selesai">0</h2>
+        </div>
+    </section>
+
+    <!-- FORM PENGADUAN -->
+    <section class="panel" id="formPanel">
+        <h2>Form Pengaduan</h2>
+        <p>Silakan isi laporan kerusakan fasilitas sekolah.</p>
+
+        <form id="ticketForm">
+
+            <label>Nama Pelapor</label>
+            <input type="text" id="nama" placeholder="Masukkan nama" required>
+
+            <label>Kelas</label>
+            <input type="text" id="kelas" placeholder="Contoh: XI RPL 1" required>
+
+            <label>Fasilitas Rusak</label>
+            <select id="fasilitas" required>
+                <option value="">Pilih fasilitas</option>
+                <option>Komputer</option>
+                <option>Proyektor</option>
+                <option>AC</option>
+                <option>Jaringan Internet</option>
+                <option>Meja dan Kursi</option>
+                <option>Lainnya</option>
+            </select>
+
+            <label>Lokasi Kerusakan</label>
+            <input type="text" id="lokasi" placeholder="Contoh: Lab Komputer" required>
+
+            <label>Deskripsi Kerusakan</label>
+            <textarea id="deskripsi" placeholder="Jelaskan kerusakan..." required></textarea>
+
+            <label>Foto Bukti Kerusakan</label>
+            <input type="file" id="foto" accept="image/*">
+
+            <button type="submit">Kirim Pengaduan</button>
+        </form>
+    </section>
+
+    <!-- PENUGASAN TEKNISI -->
+    <section class="panel hidden" id="assignmentPanel">
+        <h2>Penugasan Teknisi</h2>
+        <p>Kepala Sarpras dapat memilih teknisi untuk menangani laporan.</p>
+        <div id="assignmentList"></div>
+    </section>
+
+    <!-- TUGAS TEKNISI -->
+    <section class="panel hidden" id="technicianPanel">
+        <h2>Tugas Teknisi</h2>
+        <p>Teknisi dapat memperbarui status pekerjaan.</p>
+        <div id="technicianList"></div>
+    </section>
+
+    <!-- DAFTAR TIKET -->
+    <section class="panel">
+        <h2>Daftar Pengaduan</h2>
+
+        <input type="text" id="search" placeholder="Cari laporan...">
+
+        <div id="ticketList"></div>
+    </section>
+
+    <!-- REKAP PERFORMA -->
+    <section class="panel hidden" id="reportPanel">
+        <h2>Rekap Performa Teknisi</h2>
+        <div id="performance"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Helpdesk Sekolah | Sistem Informasi Pengaduan Fasilitas</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
